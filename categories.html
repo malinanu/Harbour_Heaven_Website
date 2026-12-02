@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Categories &amp; Online Store | HARBOUR HEAVEN</title>
+  <meta name="description" content="Browse HARBOUR HEAVEN's six core business supply categories: Cleaning &amp; Hygiene, Dangerous Goods and Spills, Kitchen and Essentials, Pharmaceutical Essentials, PPE, and Stationery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="categories">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="section-pad" style="padding-bottom:2.5rem;">
+      <div class="container-xl">
+        <span class="hero-eyebrow">Online Store · 6 Core Categories</span>
+        <h1 class="font-display hero-title" style="font-size:clamp(2.25rem,4.5vw,3.5rem);">
+          Essential Business Supplies
+        </h1>
+        <p class="hero-subtitle" style="margin-bottom:0;">
+          Browse our stocked range ready for dispatch from Derrimut VIC. Free shipping applies on orders over AUD $200, with one-day metro delivery promotions available on eligible items.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad" style="padding-top:0;">
+      <div class="container-xl">
+        <div class="catalog-toolbar">
+          <div class="filter-pills" id="catalog-filter-pills" role="tablist" aria-label="Filter by product category"></div>
+          <div class="search-input-wrap">
+            <svg class="search-input-icon" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="116" cy="116" r="84"/><line x1="175.4" y1="175.4" x2="224" y2="224"/></svg>
+            <input type="search" id="catalog-search-input" class="search-input" placeholder="Search SKU, product, or brand..." aria-label="Search products" />
+          </div>
+        </div>
+
+        <div class="products-grid" id="catalog-products-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/harbour-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

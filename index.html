@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HARBOUR HEAVEN | Smarter Inventory. Reliable Supply. Better Business.</title>
+  <meta name="description" content="HARBOUR HEAVEN provides business supply and inventory management solutions. We purchase, store, and supply essential stock so your business never slows down." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="home">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- 1. Asymmetric Split Hero (min-h-[100dvh]) -->
+    <section class="hero-section">
+      <div class="container-xl hero-grid">
+        <div>
+          <span class="hero-eyebrow">Derrimut VIC · Business Supply &amp; Inventory</span>
+          <h1 class="font-display hero-title">
+            Smarter Inventory.<br />
+            Reliable Supply.<br />
+            <span style="color:var(--color-maritime-blue);">Better Business.</span>
+          </h1>
+          <p class="hero-subtitle">
+            HARBOUR HEAVEN helps businesses simplify inventory management by taking responsibility for purchasing, storing, and supplying essential stock — without tying up your capital or warehouse space.
+          </p>
+          <div class="hero-cta-row">
+            <a href="categories.html" class="btn btn-primary">
+              <span>Explore Product Categories</span>
+              <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="40" y1="128" x2="216" y2="128"/><polyline points="144 56 216 128 144 200"/></svg>
+            </a>
+            <a href="contact.html" class="btn btn-outline">Partner With Us</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="hero-metric__val">06</div>
+              <div class="hero-metric__label">Core Supply Categories</div>
+            </div>
+            <div>
+              <div class="hero-metric__val">$200+</div>
+              <div class="hero-metric__label">Free Shipping Threshold (AUD)</div>
+            </div>
+            <div>
+              <div class="hero-metric__val">1-Day</div>
+              <div class="hero-metric__label">Metro Delivery Promo</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-stage__image-wrap">
+            <img src="public/images/hero-banner-1.jpg" alt="HARBOUR HEAVEN clinical waste, spill kit, and commercial hygiene supply range" />
+          </div>
+          <div class="hero-stage__glass-card">
+            <div style="display:flex;align-items:center;gap:0.875rem;">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <div>
+                <div style="font-weight:600;font-size:0.9375rem;">Derrimut Distribution Hub Active</div>
+                <div style="font-size:0.8125rem;color:#94A3B8;">Stocked &amp; managed on behalf of our partners</div>
+              </div>
+            </div>
+            <a href="categories.html" class="btn btn-glass-dark" style="min-height:40px;padding:0.45rem 1rem;font-size:0.8125rem;">
+              Order Online
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. What We Do — Bento 2.0 Asymmetric Grid -->
+    <section class="section-pad" style="background-color:#FFFFFF;border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);">
+      <div class="container-xl">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="section-kicker">What We Do</span>
+            <h2 class="font-display section-title">An Extension of Your Supply Chain</h2>
+          </div>
+          <p class="prose-measure" style="color:var(--color-fg-muted);">
+            Whether supporting a growing small business or a large multi-site enterprise, we eliminate inventory complexity from procurement to doorstep delivery.
+          </p>
+        </div>
+
+        <div class="bento-grid-asymmetric" style="margin-bottom:1.75rem;">
+          <article class="bento-card">
+            <div>
+              <span class="section-kicker">01 · Managed Procurement &amp; Warehousing</span>
+              <h3 class="font-display" style="font-size:1.65rem;font-weight:700;color:var(--color-harbour-navy);margin:0.5rem 0 0.75rem;">
+                We Purchase, Store &amp; Manage Essential Stock
+              </h3>
+              <p class="prose-measure" style="color:var(--color-fg-muted);">
+                Stop holding excess pallets on-site. HARBOUR HEAVEN procures essential products on your behalf, stores them securely in our Derrimut VIC facility, and maintains reliable availability when your team needs them.
+              </p>
+            </div>
+            <div class="bento-visual-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                <span class="font-mono-tech" style="font-size:0.75rem;font-weight:600;color:var(--color-fg-muted);">LIVE REPLENISHMENT QUEUE</span>
+                <span class="font-mono-tech" style="font-size:0.75rem;color:var(--color-maritime-blue);">AUTO-ALLOCATION</span>
+              </div>
+              <div id="bento-stock-queue"></div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--navy">
+            <div>
+              <span class="section-kicker" style="color:#38BDF8;">02 · Cash Flow &amp; Space</span>
+              <h3 class="font-display" style="font-size:1.65rem;font-weight:700;margin:0.5rem 0 0.75rem;">
+                Free Up Capital &amp; Floor Space
+              </h3>
+              <p style="color:#CBD5E1;font-size:0.95rem;">
+                Reduce storage requirements, minimise expired or wasted consumables, and keep working capital focused on growing your core business.
+              </p>
+            </div>
+            <div style="padding:1.25rem;border-radius:1.5rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
+              <div class="font-mono-tech" style="font-size:0.75rem;color:#38BDF8;margin-bottom:0.35rem;">OPERATIONAL IMPACT</div>
+              <div style="font-size:1.125rem;font-weight:600;">Zero Overstocking · Predictable Supply</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="bento-grid-asymmetric bento-grid-asymmetric--reverse">
+          <article class="bento-card">
+            <div>
+              <span class="section-kicker">03 · Dependable Dispatch</span>
+              <h3 class="font-display" style="font-size:1.5rem;font-weight:700;color:var(--color-harbour-navy);margin:0.5rem 0 0.75rem;">
+                Fast, Reliable Product Availability
+              </h3>
+              <p style="color:var(--color-fg-muted);">
+                Consistent stock continuity paired with dependable delivery schedules—plus online ordering so teams can browse and reorder in minutes.
+              </p>
+            </div>
+            <a href="about.html" class="btn btn-outline" style="align-self:flex-start;">Read How We Work</a>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <span class="section-kicker">04 · Online Store &amp; Trusted Brands</span>
+              <h3 class="font-display" style="font-size:1.5rem;font-weight:700;color:var(--color-harbour-navy);margin:0.5rem 0 0.75rem;">
+                Commercial-Grade Consumables Ready to Order
+              </h3>
+            </div>
+            <div class="marquee-viewport">
+              <div class="marquee-track">
+                <span class="marquee-chip">Tork Multifold Towels</span>
+                <span class="marquee-chip">ZeoMed Lab Spill Kits</span>
+                <span class="marquee-chip">Stratex Chemical Containment</span>
+                <span class="marquee-chip">Northfork Cleaners</span>
+                <span class="marquee-chip">Bastion Heavy Duty Wipes</span>
+                <span class="marquee-chip">Ultra Fresh Vinyl Gloves</span>
+                <span class="marquee-chip">Liquasweep X900</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="marquee-chip">Tork Multifold Towels</span>
+                <span class="marquee-chip">ZeoMed Lab Spill Kits</span>
+                <span class="marquee-chip">Stratex Chemical Containment</span>
+                <span class="marquee-chip">Northfork Cleaners</span>
+                <span class="marquee-chip">Bastion Heavy Duty Wipes</span>
+                <span class="marquee-chip">Ultra Fresh Vinyl Gloves</span>
+                <span class="marquee-chip">Liquasweep X900</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Six Product Categories Showcase -->
+    <section class="section-pad">
+      <div class="container-xl">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="section-kicker">Product Range</span>
+            <h2 class="font-display section-title">Six Core Supply Categories</h2>
+          </div>
+          <a href="categories.html" class="btn btn-navy">Open Online Store</a>
+        </div>
+
+        <div class="categories-grid-2col" id="home-categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Why Choose HARBOUR HEAVEN (Editorial Zig-Zag Rows) -->
+    <section class="section-pad" style="background-color:#FFFFFF;border-top:1px solid var(--color-border);">
+      <div class="container-xl">
+        <div class="section-header">
+          <span class="section-kicker">Why Choose HARBOUR HEAVEN</span>
+          <h2 class="font-display section-title">Built for Operational Certainty</h2>
+        </div>
+
+        <div>
+          <div class="editorial-row">
+            <div class="editorial-num">01 / PRICING</div>
+            <h3 class="font-display" style="font-size:1.5rem;font-weight:700;color:var(--color-harbour-navy);">Competitive Price Guarantee</h3>
+            <p class="prose-measure" style="color:var(--color-fg-muted);">High-quality commercial and clinical products at competitive B2B pricing—giving your procurement team cost predictability without sacrificing standards.</p>
+          </div>
+          <div class="editorial-row">
+            <div class="editorial-num">02 / STORAGE</div>
+            <h3 class="font-display" style="font-size:1.5rem;font-weight:700;color:var(--color-harbour-navy);">Inventory Management Made Easy</h3>
+            <p class="prose-measure" style="color:var(--color-fg-muted);">HARBOUR HEAVEN carries and manages the stock on your behalf, so your team never has to track bulk pallet storage or emergency reorders.</p>
+          </div>
+          <div class="editorial-row">
+            <div class="editorial-num">03 / LOGISTICS</div>
+            <h3 class="font-display" style="font-size:1.5rem;font-weight:700;color:var(--color-harbour-navy);">Reliable Supply &amp; Fast Delivery</h3>
+            <p class="prose-measure" style="color:var(--color-fg-muted);">Consistent product availability backed by dependable dispatch from our Derrimut VIC hub, including one-day delivery promotions on eligible orders.</p>
+          </div>
+          <div class="editorial-row">
+            <div class="editorial-num">04 / EFFICIENCY</div>
+            <h3 class="font-display" style="font-size:1.5rem;font-weight:700;color:var(--color-harbour-navy);">Lower Operating Costs</h3>
+            <p class="prose-measure" style="color:var(--color-fg-muted);">Reduce on-site storage requirements, minimise product waste, and improve cash flow by ordering what you need, when you need it.</p>
+          </div>
+          <div class="editorial-row">
+            <div class="editorial-num">05 / COMMERCE</div>
+            <h3 class="font-display" style="font-size:1.5rem;font-weight:700;color:var(--color-harbour-navy);">Convenient Online Shopping</h3>
+            <p class="prose-measure" style="color:var(--color-fg-muted);">Browse our six essential supply categories, check specifications, and place orders or B2B quote requests directly through our online store.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Visual Showcase & Conversion CTA -->
+    <section class="section-pad">
+      <div class="container-xl">
+        <div class="bento-card bento-card--navy" style="padding:3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem;align-items:center;">
+          <div>
+            <span class="section-kicker" style="color:#38BDF8;">Ready to Simplify Stock?</span>
+            <h2 class="font-display" style="font-size:clamp(1.875rem,3.5vw,2.75rem);font-weight:700;margin:0.75rem 0 1rem;">
+              Make HARBOUR HEAVEN Part of Your Supply Chain
+            </h2>
+            <p style="color:#CBD5E1;margin-bottom:2rem;max-width:50ch;">
+              Speak with our Derrimut VIC team about tailored inventory holding, bulk pricing, or immediate online ordering.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+              <a href="contact.html" class="btn btn-primary">Contact Our Team</a>
+              <a href="categories.html" class="btn btn-glass-dark">Browse Online Store</a>
+            </div>
+          </div>
+          <div style="border-radius:1.75rem;overflow:hidden;border:1px solid rgba(255,255,255,0.14);">
+            <img src="public/images/hero-banner-3.jpg" alt="HARBOUR HEAVEN complete hygiene and waste management solutions" style="width:100%;height:auto;object-fit:cover;" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/harbour-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const mount = document.getElementById("home-categories-grid");
+      if (!mount || !window.HARBOUR_DATA) return;
+      mount.innerHTML = window.HARBOUR_DATA.categories
+        .map(
+          (c) => `
+          <a href="categories.html?category=${encodeURIComponent(c.slug)}" class="category-row-card">
+            <div style="display:flex;gap:1.25rem;align-items:flex-start;">
+              <div class="category-icon-box">${window.getHarbourIcon(c.icon)}</div>
+              <div>
+                <div class="font-mono-tech" style="font-size:0.75rem;color:var(--color-fg-subtle);margin-bottom:0.25rem;">${c.skuCount}</div>
+                <h3 class="font-display" style="font-size:1.25rem;font-weight:700;color:var(--color-harbour-navy);margin-bottom:0.4rem;">${c.name}</h3>
+                <p style="font-size:0.9rem;color:var(--color-fg-muted);">${c.shortDesc}</p>
+              </div>
+            </div>
+            <span style="color:var(--color-maritime-blue);flex-shrink:0;margin-top:0.25rem;">${window.getHarbourIcon("arrowRight")}</span>
+          </a>
+        `
+        )
+        .join("");
+    });
+  </script>
+</body>
+</html>
