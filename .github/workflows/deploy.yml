@@ -88,13 +88,14 @@ jobs:
           SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
           DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
           PM2_APP_NAME: ${{ vars.PM2_APP_NAME }}
+          APP_PORT: ${{ vars.APP_PORT }}
         run: |
           ssh -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" \
-            "DEPLOY_PATH='$DEPLOY_PATH' PM2_APP_NAME='$PM2_APP_NAME' bash -s" << 'EOF'
+            "DEPLOY_PATH='$DEPLOY_PATH' PM2_APP_NAME='$PM2_APP_NAME' APP_PORT='$APP_PORT' bash -s" << 'EOF'
           set -euo pipefail
 
           # Load NVM / Node / PM2 in non-interactive SSH shells (CloudPanel)
-          export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"
+          export PATH="$HOME/.npm-global/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
           export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
           if [ -s "$NVM_DIR/nvm.sh" ]; then
             . "$NVM_DIR/nvm.sh"
@@ -119,19 +120,48 @@ jobs:
           npm ci
           npm run build
 
-          # Locate pm2 if installed in global npm bin or user-local bin
+          # Ensure pm2 is available (install user-locally without sudo if missing)
           if ! command -v pm2 >/dev/null 2>&1; then
             NPM_BIN="$(npm prefix -g 2>/dev/null)/bin"
             [ -x "$NPM_BIN/pm2" ] && export PATH="$NPM_BIN:$PATH"
           fi
-
-          if command -v pm2 >/dev/null 2>&1; then
-            if [ -n "${PM2_APP_NAME:-}" ]; then
-              pm2 reload "$PM2_APP_NAME" --update-env || pm2 restart "$PM2_APP_NAME" --update-env
-            else
-              pm2 reload all --update-env || pm2 restart all --update-env
-            fi
-          else
-            echo "Warning: pm2 not found for user $USER. Build succeeded at $DEPLOY_PATH; restart the Node.js app from CloudPanel if needed."
+          if ! command -v pm2 >/dev/null 2>&1; then
+            echo "Installing pm2 to $HOME/.npm-global..."
+            mkdir -p "$HOME/.npm-global"
+            npm install -g --prefix "$HOME/.npm-global" pm2
           fi
+
+          # Determine CloudPanel Nginx upstream port
+          TARGET_PORT="${APP_PORT:-}"
+          if [ -z "$TARGET_PORT" ]; then
+            SITE_DOMAIN="$(basename "$DEPLOY_PATH")"
+            NGINX_CONF="/etc/nginx/sites-enabled/${SITE_DOMAIN}.conf"
+            if [ -r "$NGINX_CONF" ]; then
+              TARGET_PORT="$(grep -oE 'proxy_pass\s+https?://(127\.0\.0\.1|localhost):[0-9]+' "$NGINX_CONF" | grep -oE '[0-9]+$' | head -n1 || true)"
+            fi
+          fi
+          TARGET_PORT="${TARGET_PORT:-3000}"
+
+          APP_NAME="${PM2_APP_NAME:-harbour-heaven}"
+          echo "Starting/reloading PM2 app '$APP_NAME' on port $TARGET_PORT..."
+
+          if pm2 describe "$APP_NAME" >/dev/null 2>&1; then
+            PORT="$TARGET_PORT" pm2 reload "$APP_NAME" --update-env || PORT="$TARGET_PORT" pm2 restart "$APP_NAME" --update-env
+          else
+            PORT="$TARGET_PORT" pm2 start npm --name "$APP_NAME" -- start -- -p "$TARGET_PORT"
+          fi
+          pm2 save || true
+
+          # Verify Next.js is listening locally on TARGET_PORT
+          for i in 1 2 3 4 5 6; do
+            if curl -sfI "http://127.0.0.1:${TARGET_PORT}/" >/dev/null 2>&1; then
+              echo "Health check passed: http://127.0.0.1:${TARGET_PORT}/ returned 200 OK"
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "Warning: Health check on http://127.0.0.1:${TARGET_PORT}/ did not respond yet; recent PM2 logs:"
+          pm2 logs "$APP_NAME" --lines 30 --nostream || true
+          exit 1
           EOF
