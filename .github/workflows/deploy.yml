@@ -136,7 +136,10 @@ jobs:
           if [ -z "$TARGET_PORT" ]; then
             SITE_DOMAIN="$(basename "$DEPLOY_PATH")"
             NGINX_CONF="/etc/nginx/sites-enabled/${SITE_DOMAIN}.conf"
-            if [ -r "$NGINX_CONF" ]; then
+            if [ ! -r "$NGINX_CONF" ] && [ -d /etc/nginx/sites-enabled ]; then
+              NGINX_CONF="$(grep -rl "$SITE_DOMAIN" /etc/nginx/sites-enabled/ 2>/dev/null | head -n1 || true)"
+            fi
+            if [ -n "$NGINX_CONF" ] && [ -r "$NGINX_CONF" ]; then
               TARGET_PORT="$(grep -oE 'proxy_pass\s+https?://(127\.0\.0\.1|localhost):[0-9]+' "$NGINX_CONF" | grep -oE '[0-9]+$' | head -n1 || true)"
             fi
           fi
@@ -146,6 +149,10 @@ jobs:
           echo "Starting/reloading PM2 app '$APP_NAME' on port $TARGET_PORT..."
 
           pm2 delete "$APP_NAME" >/dev/null 2>&1 || true
+          # Clean up any orphaned user-owned Next.js process from DEPLOY_PATH
+          pkill -u "$USER" -f "$DEPLOY_PATH" >/dev/null 2>&1 || true
+          sleep 1
+
           PORT="$TARGET_PORT" pm2 start npm --name "$APP_NAME" -- start -- -p "$TARGET_PORT"
           pm2 save || true
 
@@ -159,7 +166,10 @@ jobs:
             fi
           done
 
-          echo "Error: '$APP_NAME' failed health check on port ${TARGET_PORT} (PM2 status: ${PM2_STATUS:-unknown}). Recent logs:"
+          echo "Error: '$APP_NAME' failed health check on port ${TARGET_PORT} (PM2 status: ${PM2_STATUS:-unknown})."
+          echo "Currently listening TCP ports on server:"
+          ss -tln 2>/dev/null || true
+          echo "Recent PM2 logs:"
           pm2 logs "$APP_NAME" --lines 35 --nostream || true
           exit 1
           EOF
