@@ -143,13 +143,10 @@ jobs:
           TARGET_PORT="${TARGET_PORT:-3000}"
 
           APP_NAME="${PM2_APP_NAME:-harbour-heaven}"
-          echo "Starting/reloading PM2 app '$APP_NAME' on port $TARGET_PORT..."
+          echo "Starting PM2 app '$APP_NAME' on port $TARGET_PORT..."
 
-          if pm2 describe "$APP_NAME" >/dev/null 2>&1; then
-            PORT="$TARGET_PORT" pm2 reload "$APP_NAME" --update-env || PORT="$TARGET_PORT" pm2 restart "$APP_NAME" --update-env
-          else
-            PORT="$TARGET_PORT" pm2 start npm --name "$APP_NAME" -- start -- -p "$TARGET_PORT"
-          fi
+          pm2 delete "$APP_NAME" >/dev/null 2>&1 || true
+          PORT="$TARGET_PORT" NODE_ENV=production pm2 start npm --name "$APP_NAME" -- start -- -p "$TARGET_PORT"
           pm2 save || true
 
           # Verify Next.js is listening locally on TARGET_PORT
