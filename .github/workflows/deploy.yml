@@ -143,22 +143,23 @@ jobs:
           TARGET_PORT="${TARGET_PORT:-3000}"
 
           APP_NAME="${PM2_APP_NAME:-harbour-heaven}"
-          echo "Starting PM2 app '$APP_NAME' on port $TARGET_PORT..."
+          echo "Starting/reloading PM2 app '$APP_NAME' on port $TARGET_PORT..."
 
           pm2 delete "$APP_NAME" >/dev/null 2>&1 || true
-          PORT="$TARGET_PORT" NODE_ENV=production pm2 start npm --name "$APP_NAME" -- start -- -p "$TARGET_PORT"
+          PORT="$TARGET_PORT" pm2 start npm --name "$APP_NAME" -- start -- -p "$TARGET_PORT"
           pm2 save || true
 
-          # Verify Next.js is listening locally on TARGET_PORT
+          # Verify PM2 is online AND Next.js serves HARBOUR HEAVEN on TARGET_PORT
           for i in 1 2 3 4 5 6; do
-            if curl -sfI "http://127.0.0.1:${TARGET_PORT}/" >/dev/null 2>&1; then
-              echo "Health check passed: http://127.0.0.1:${TARGET_PORT}/ returned 200 OK"
+            sleep 2
+            PM2_STATUS="$(pm2 jlist | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); const a=d.find(p=>p.name===process.argv[1]); console.log(a?a.pm2_env.status:'missing')" "$APP_NAME" 2>/dev/null || echo 'unknown')"
+            if [ "$PM2_STATUS" = "online" ] && curl -sfL "http://127.0.0.1:${TARGET_PORT}/" | grep -qi "HARBOUR HEAVEN"; then
+              echo "Health check passed: '$APP_NAME' is online and serving HARBOUR HEAVEN on port ${TARGET_PORT}"
               exit 0
             fi
-            sleep 2
           done
 
-          echo "Warning: Health check on http://127.0.0.1:${TARGET_PORT}/ did not respond yet; recent PM2 logs:"
-          pm2 logs "$APP_NAME" --lines 30 --nostream || true
+          echo "Error: '$APP_NAME' failed health check on port ${TARGET_PORT} (PM2 status: ${PM2_STATUS:-unknown}). Recent logs:"
+          pm2 logs "$APP_NAME" --lines 35 --nostream || true
           exit 1
           EOF
