@@ -143,7 +143,11 @@ jobs:
               TARGET_PORT="$(grep -oE 'proxy_pass\s+https?://(127\.0\.0\.1|localhost):[0-9]+' "$NGINX_CONF" | grep -oE '[0-9]+$' | head -n1 || true)"
             fi
           fi
-          TARGET_PORT="${TARGET_PORT:-3000}"
+          if [ -z "$TARGET_PORT" ]; then
+            echo "Error: APP_PORT is not set in GitHub Environment 'production' and Nginx config is not readable by $USER."
+            echo "Set APP_PORT to your CloudPanel site's App Port (free ports observed: 3005, 3007, 3008)."
+            exit 1
+          fi
 
           APP_NAME="${PM2_APP_NAME:-harbour-heaven}"
           echo "Starting/reloading PM2 app '$APP_NAME' on port $TARGET_PORT..."
