@@ -118,9 +118,20 @@ jobs:
           cd "$DEPLOY_PATH"
           npm ci
           npm run build
-          if [ -n "${PM2_APP_NAME:-}" ]; then
-            pm2 reload "$PM2_APP_NAME" --update-env || pm2 restart "$PM2_APP_NAME" --update-env
+
+          # Locate pm2 if installed in global npm bin or user-local bin
+          if ! command -v pm2 >/dev/null 2>&1; then
+            NPM_BIN="$(npm prefix -g 2>/dev/null)/bin"
+            [ -x "$NPM_BIN/pm2" ] && export PATH="$NPM_BIN:$PATH"
+          fi
+
+          if command -v pm2 >/dev/null 2>&1; then
+            if [ -n "${PM2_APP_NAME:-}" ]; then
+              pm2 reload "$PM2_APP_NAME" --update-env || pm2 restart "$PM2_APP_NAME" --update-env
+            else
+              pm2 reload all --update-env || pm2 restart all --update-env
+            fi
           else
-            pm2 reload all --update-env || pm2 restart all --update-env
+            echo "Warning: pm2 not found for user $USER. Build succeeded at $DEPLOY_PATH; restart the Node.js app from CloudPanel if needed."
           fi
           EOF
